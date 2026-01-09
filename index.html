@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para ti ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: #0f0f0f;
+  color: #ffffff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: monospace;
+  text-align: center;
+}
+
+#texto {
+  font-size: 1.2rem;
+  padding: 20px;
+}
+
+.corazon {
+  color: red;
+  animation: latido 1s infinite;
+}
+
+@keyframes latido {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+</style>
+</head>
+
+<body>
+
+<div id="texto"></div>
+
+<script>
+const mensaje = [
+  "Holi",
+  "Esta es la idea que te comente que tuve jejeje",
+  "solo era para decirte que te quiero ",
+  "eso :)",
+  "<span class='corazon'>❤️</span>"
+];
+
+let i = 0;
+const div = document.getElementById("texto");
+
+function escribir() {
+  if (i < mensaje.length) {
+    div.innerHTML += mensaje[i] + "<br><br>";
+    i++;
+    setTimeout(escribir, 900);
+  }
+}
+
+escribir();
+</script>
+
+</body>
+</html>
